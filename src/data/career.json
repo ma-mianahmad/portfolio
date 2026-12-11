@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "upcloud-product-manager", "employer": "UpCloud", "title": "Product Manager",
+    "startYear": 2023, "current": true, "shortSummary": "Customer platform and lifecycle", "summary": "Product ownership for UpCloud’s customer management console and customer lifecycle.",
+    "responsibilities": ["Product direction and prioritisation for the customer console", "Onboarding, identity, billing, and engagement journeys", "Collaboration with product, engineering, design, and customer-facing teams"],
+    "relatedProjectSlugs": ["customer-platform", "upcloud-demo", "pricing-calculator"], "order": 10, "published": true
+  },
+  {
+    "slug": "upcloud-product-owner", "employer": "UpCloud", "title": "Product Owner, Customer Experience",
+    "startYear": 2022, "endYear": 2023, "shortSummary": "Customer experience and team tools", "summary": "Product ownership for customer experience and tools used by customer-facing teams.",
+    "responsibilities": ["Worked across teams to define customer experience needs", "Initiated tools to support customer and account workflows"],
+    "relatedProjectSlugs": [], "order": 20, "published": true
+  },
+  {
+    "slug": "upcloud-customer-success", "employer": "UpCloud", "title": "Customer Success Manager",
+    "startYear": 2020, "endYear": 2022, "shortSummary": "Customer success and adoption", "summary": "Customer success, adoption, and feedback.",
+    "responsibilities": ["Supported customer adoption", "Brought customer feedback into product conversations"],
+    "relatedProjectSlugs": [], "order": 30, "published": true
+  },
+  {
+    "slug": "hitachi-consultant", "employer": "Hitachi Vantara", "title": "Consultant",
+    "startYear": 2019, "endYear": 2020, "shortSummary": "Consulting", "summary": "Earlier consulting experience with Hitachi Vantara.",
+    "responsibilities": [], "relatedProjectSlugs": [], "order": 40, "published": true
+  },
+  {
+    "slug": "speckly-cofounder", "employer": "Speckly Oy", "title": "Co-Founder & Product Manager",
+    "startYear": 2017, "endYear": 2022, "shortSummary": "Founding and early-stage product development", "summary": "Co-founded Speckly and helped shape the product as it moved from idea to development.",
+    "responsibilities": ["Product direction and early-stage trade-offs", "Customer conversations and prioritisation"],
+    "relatedProjectSlugs": [], "order": 50, "published": true
+  }
+]

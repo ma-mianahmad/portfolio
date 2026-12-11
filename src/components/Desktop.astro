@@ -1,0 +1,162 @@
+---
+import Icon from './Icon.astro';
+import Window from './Window.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import { achievements, career, profile, projects, publishedArticles, roleDates, whatsNew } from '../content/portfolio';
+import { careerPath, shortcuts, sitePath, type Route } from '../content/routes';
+import '../styles/desktop.css';
+import '../styles/content.css';
+
+interface Props {
+  route?: Route;
+}
+
+const { route } = Astro.props;
+const homeWindows = [
+  { id: 'introduction', title: 'System_Identity.exe', label: 'Introduction', icon: 'identity' },
+  { id: 'achievements', title: 'Achievements.exe', label: 'Achievements', icon: 'trophy' },
+  { id: 'selected-work', title: 'Selected_Work', label: 'Selected Work', icon: 'briefcase', anchor: 'work' },
+  { id: 'career-log', title: 'System_Log: Career', label: 'Career', icon: 'terminal', anchor: 'journey' },
+];
+const detail = route && {
+  id: 'content', title: route.kind === 'properties' ? 'User Properties' : route.title, icon: route.icon,
+};
+const tasks = detail ? [...homeWindows, detail] : homeWindows;
+const note = whatsNew(await publishedArticles());
+const featured = projects.filter(({ featured }) => featured).slice(0, 4);
+const pageTitle = route ? `${route.title} · MianOS` : `MianOS · ${profile.name}`;
+const description = route?.description ?? profile.intro;
+const canonical = new URL(sitePath(route?.path), Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={route?.kind === 'article' ? 'article' : 'website'} />
+    {route?.kind !== 'missing' && <meta property="og:url" content={canonical.href} />}
+    {route?.kind === 'missing' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <title>{pageTitle}</title>
+  </head>
+  <body
+    data-route-visible={route ? '' : undefined}
+    data-route-return={route ? sitePath(route.parent) : undefined}
+    style={`--wallpaper: url('${sitePath('wallpaper.png')}')`}
+  >
+    <div class="desktop">
+      <nav class="desktop-rail" aria-label="Desktop shortcuts">
+        {shortcuts.map((shortcut) => (
+          <a id={'anchor' in shortcut ? shortcut.anchor : undefined}
+            href={sitePath(shortcut.path)}
+            data-open={!route && !shortcut.path ? 'home' : undefined}
+            aria-current={route?.path === shortcut.path ? 'page' : undefined}>
+            <Icon name={shortcut.icon} size={49} /><span>{shortcut.title}</span>
+          </a>
+        ))}
+      </nav>
+
+      <main class="workspace" aria-label="MianOS desktop">
+        <div class="window-grid">
+          <Window {...homeWindows[0]}>
+            <div class="intro">
+              <div class="portrait">
+                {profile.photo ? <img src={sitePath(profile.photo.image.slice(1))} alt={profile.photo.alt} /> : <Icon name="avatar" size={110} />}
+              </div>
+              <div>
+                <h1>{profile.greeting}</h1>
+                <p class="headline">{profile.headline}</p>
+                <p class="intro-copy">{profile.intro}</p>
+              </div>
+            </div>
+            <ul class="focus-areas">
+              {profile.focusAreas.map(({ title, icon }) => <li><Icon name={icon} size={29} /><span>{title}</span></li>)}
+            </ul>
+            <div class="intro-actions">
+              <a class="bevel primary" href={sitePath('work/')}><span aria-hidden="true">▶</span> View My Work</a>
+              <a class="bevel" href={sitePath('articles/')}>Read Articles</a>
+            </div>
+          </Window>
+
+          <Window {...homeWindows[1]}>
+            <ul class="achievement-grid">
+              {achievements.map(({ title, summary, icon }) => (
+                <li><Icon name={icon} size={39} /><strong>{title}</strong><span>{summary}</span></li>
+              ))}
+            </ul>
+          </Window>
+
+          <Window {...homeWindows[2]}>
+            <ProjectLinks items={featured} />
+          </Window>
+
+          <Window {...homeWindows[3]}>
+            <ol class="timeline">
+              {career.map((role) => (
+                <li><a href={sitePath(careerPath(role.slug))}>
+                  <strong>{role.employer} <span aria-hidden="true">—</span> {role.title}</strong>
+                  {role.current && <span class="current">Current</span>}
+                  <span class="row-summary">{roleDates(role)}{role.shortSummary && <> · {role.shortSummary}</>}</span>
+                </a></li>
+              ))}
+            </ol>
+          </Window>
+        </div>
+
+        {detail && <div class="detail-layer">
+          <Window {...detail} detail><slot /></Window>
+        </div>}
+      </main>
+
+      {(note.article || note.project) && (
+        <aside class="sticky-note" aria-labelledby="whats-new" tabindex="-1">
+          <Icon name="pin" size={39} />
+          <h2 id="whats-new">What’s New?</h2>
+          {note.article && <div class="note-entry">
+            <p class="note-label"><Icon name="document" size={19} />{note.articlePinned ? 'Featured article' : note.article.data.publishDate ? 'Latest article' : 'From the archive'}</p>
+            <strong>{note.article.data.title}</strong>
+            <a href={sitePath(`articles/${note.article.id}/`)}>Read article →</a>
+          </div>}
+          {note.project && <div class="note-entry">
+            <p class="note-label"><Icon name={note.project.project.icon} size={19} />{note.project.kind === 'work' ? 'Selected work' : 'Personal project'}</p>
+            <strong>{note.project.project.title}</strong>
+            <p>{note.project.project.summary}</p>
+            <a href={sitePath(`${note.project.kind}/${note.project.project.slug}/`)}>Explore project →</a>
+          </div>}
+        </aside>
+      )}
+    </div>
+
+    <footer class="taskbar" aria-label="Taskbar">
+      <div class="start-area">
+        <button type="button" class="start-button bevel" aria-expanded="false" aria-controls="start-menu"><Icon name="start" size={25} /> Start</button>
+        <nav class="start-menu bevel" id="start-menu" aria-label="Start menu" hidden>
+          <div class="start-brand" aria-hidden="true">MianOS</div>
+          <div class="start-items">
+            {shortcuts.map(({ path, title, icon }) => (
+              <a href={sitePath(path)} data-open={!route && !path ? 'home' : undefined}><Icon name={icon} size={24} />{path ? title : 'Home'}</a>
+            ))}
+            <a href={sitePath('about/')}><Icon name="identity" size={24} />About me</a>
+            <a href={sitePath('education/')}><Icon name="document" size={24} />Education</a>
+            {(note.article || note.project) && <a href="#whats-new" data-open="whats-new"><Icon name="pin" size={24} />What’s New?</a>}
+          </div>
+        </nav>
+      </div>
+      <a class="task-home bevel" href={sitePath()} data-open={!route ? 'home' : undefined} aria-label="Home"><Icon name="computer" size={20} /><span>Home</span></a>
+      <div class="task-list" aria-label="Open windows">
+        {tasks.map(({ id, title, icon }) => (
+          <button type="button" class="task-item bevel" data-task={id} aria-pressed={id === (detail?.id ?? 'introduction')} title={title}>
+            <Icon name={icon} size={19} /><span>{title}</span>
+          </button>
+        ))}
+      </div>
+      <div class="clock" aria-label="Local time" hidden><time></time></div>
+    </footer>
+    <script>
+      import '../scripts/window-manager';
+    </script>
+  </body>
+</html>

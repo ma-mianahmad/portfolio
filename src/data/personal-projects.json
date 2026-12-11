@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "beor", "title": "Beor", "summary": "An independent fitness app focused on simpler workout tracking.",
+    "icon": "rocket", "status": "In development", "order": 10, "featured": true, "published": true,
+    "problem": "Recording a workout should be quick enough to do between sets.",
+    "solution": "Beor explores a simpler way to log workouts and revisit training history.",
+    "contribution": "I’m developing Beor as an independent product."
+  }
+]

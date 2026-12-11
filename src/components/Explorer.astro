@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { sitePath } from '../content/routes';
+
+interface Item {
+  path: string;
+  title: string;
+  icon: string;
+  heading?: string;
+}
+
+interface Props {
+  label: string;
+  items: Item[];
+  selected?: string;
+}
+
+const { label, items, selected } = Astro.props;
+---
+
+<div class:list={['explorer', selected && 'explorer-drilldown']}>
+  <nav class="explorer-tree" aria-label={label}>
+    {items.map(({ path, title, icon, heading }) => (
+      <>
+        {heading && <h2>{heading}</h2>}
+        <a href={sitePath(path)} aria-current={path === selected ? 'page' : undefined}>
+          <Icon name={icon} size={22} />{title}
+        </a>
+      </>
+    ))}
+  </nav>
+  <div class="explorer-pane"><slot /></div>
+</div>
