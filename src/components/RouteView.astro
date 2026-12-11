@@ -1,0 +1,143 @@
+---
+import { render } from 'astro:content';
+import Icon from './Icon.astro';
+import Explorer from './Explorer.astro';
+import ArticleExplorer from './ArticleExplorer.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import ProjectStudy from './ProjectStudy.astro';
+import { areas, articleDate, career, personalProjects, profile, projects, readableDate, readingTime, relatedProjects, roleDates } from '../content/portfolio';
+import { areaPath, careerPath, profileTabs, sitePath, type Route } from '../content/routes';
+
+interface Props { route: Route }
+const { route } = Astro.props;
+const { Content: ArticleBody } = route.kind === 'article' ? await render(route.article) : { Content: undefined };
+const workLinks = areas.map((area) => ({ path: areaPath(area.slug), title: area.title, icon: area.icon }));
+const careerLinks = career.map((role, index) => ({
+  path: careerPath(role.slug), title: role.title, icon: 'briefcase',
+  heading: career[index - 1]?.employer !== role.employer ? role.employer : undefined,
+}));
+const date = route.kind === 'article' ? articleDate(route.article) : '';
+const contact = profile.contacts;
+const backLabel = route.parent === 'articles/' ? 'Articles'
+  : route.parent === 'work/' ? 'My Work'
+  : route.parent === 'career/' ? 'Career'
+  : route.parent === 'personal-projects/' ? 'Personal Projects'
+  : 'Desktop';
+---
+
+<div class="content-window">
+  <a class="bevel back-button" href={sitePath(route.parent)}>← {backLabel}</a>
+
+  {route.kind === 'work' && (
+    <Explorer label="Product ownership areas" items={workLinks} selected={route.selected && route.path}>
+      {route.selected ? (
+        <>
+          <h1>{route.selected.title}</h1>
+          <p>{route.selected.summary}</p>
+          <h2>Responsibilities</h2>
+          <ul>{route.selected.responsibilities.map((item) => <li>{item}</li>)}</ul>
+          {relatedProjects(route.selected.relatedProjectSlugs).length > 0 && <h2>Related projects</h2>}
+          <ProjectLinks items={relatedProjects(route.selected.relatedProjectSlugs)} />
+        </>
+      ) : (
+        <>
+          <h1>UpCloud customer platform</h1>
+          <p>{profile.about}</p>
+          <h2>Selected work</h2>
+          <ProjectLinks items={projects} />
+        </>
+      )}
+    </Explorer>
+  )}
+
+  {route.kind === 'career' && (
+    <Explorer label="Career roles" items={careerLinks} selected={route.selected && route.path}>
+      {route.selected ? (
+        <>
+          <h1>{route.selected.title}</h1>
+          <p class="article-meta">{route.selected.employer} · {roleDates(route.selected)}</p>
+          <p>{route.selected.summary}</p>
+          {route.selected.responsibilities.length > 0 && <><h2>Scope</h2><ul>{route.selected.responsibilities.map((entry) => <li>{entry}</li>)}</ul></>}
+          {relatedProjects(route.selected.relatedProjectSlugs).length > 0 && <h2>Related projects</h2>}
+          <ProjectLinks items={relatedProjects(route.selected.relatedProjectSlugs)} />
+        </>
+      ) : <><h1>Career</h1><p>{route.description}</p></>}
+    </Explorer>
+  )}
+
+  {route.kind === 'personal-projects' && (
+    <div class="content-document">
+      <h1>Personal Projects</h1>
+      <ProjectLinks items={personalProjects} collection="personal-projects" />
+    </div>
+  )}
+  {route.kind === 'project' && <ProjectStudy project={route.project} />}
+  {route.kind === 'articles' && <ArticleExplorer />}
+
+  {route.kind === 'article' && ArticleBody && (
+    <article class="article-reader content-document">
+      <header>
+        <p class="article-meta">{route.article.data.category} · {readingTime(route.article)} min read
+          {date && <> · {route.article.data.publishDate ? '' : 'Updated '}<time datetime={date}>{readableDate(date)}</time></>}
+        </p>
+        <h1>{route.article.data.title}</h1>
+        <p class="article-deck">{route.article.data.summary}</p>
+      </header>
+      <div class="prose">
+        {route.article.data.cover && <figure>
+          <img src={sitePath(route.article.data.cover.image.slice(1))} alt={route.article.data.cover.alt} />
+          {route.article.data.cover.caption && <figcaption>{route.article.data.cover.caption}</figcaption>}
+        </figure>}
+        <ArticleBody />
+      </div>
+    </article>
+  )}
+
+  {route.kind === 'properties' && (
+    <div class="content-document">
+      <nav class="document-tabs" aria-label="User Properties">
+        {profileTabs.map(({ path, title }) => (
+          <a class="bevel" href={sitePath(path)} aria-current={route.path === path ? 'page' : undefined}>{title}</a>
+        ))}
+      </nav>
+      <div class="study-panel">
+        {route.tab === 'about' && (
+          <>
+            <div class="study-heading">
+              {profile.photo ? <img class="profile-photo" src={sitePath(profile.photo.image.slice(1))} alt={profile.photo.alt} /> : <Icon name="avatar" size={60} />}
+              <div><h1>{profile.name}</h1><p>{profile.headline}</p>{profile.location && <p>{profile.location}</p>}</div>
+            </div>
+            <p>{profile.about}</p>
+            {profile.experienceLabel && <p>{profile.experienceLabel}</p>}
+            {profile.interests.length > 0 && <><h2>Interests</h2><ul>{profile.interests.map((interest) => <li>{interest}</li>)}</ul></>}
+          </>
+        )}
+        {route.tab === 'education' && (
+          <>
+            <h1>Education</h1>
+            {profile.education.length > 0 ? (
+              <ul>{profile.education.map(({ title, detail }) => <li><strong>{title}</strong>{detail && <span class="row-summary">{detail}</span>}</li>)}</ul>
+            ) : <p>Education and qualification details are pending review.</p>}
+          </>
+        )}
+        {route.tab === 'contact' && (
+          <>
+            <h1>Contact</h1>
+            <ul class="contact-links">
+              {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+              {contact.linkedin && <li><a href={contact.linkedin}>LinkedIn ↗</a></li>}
+              {contact.github && <li><a href={contact.github}>GitHub ↗</a></li>}
+              {contact.cv && <li><a href={sitePath(contact.cv.slice(1))} download>Download CV (PDF)</a></li>}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+  )}
+
+  {route.kind === 'missing' && <div class="content-document"><h1>Page not found</h1><p>The page may have moved. Use the desktop shortcuts to find what you’re looking for.</p></div>}
+</div>
+
+<script>
+  import '../scripts/content-views';
+</script>

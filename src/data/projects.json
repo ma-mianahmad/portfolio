@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "customer-platform", "title": "UpCloud Customer Platform", "summary": "The management console and the customer lifecycle around it.",
+    "icon": "cloud", "area": "platform-ux", "order": 10, "featured": true, "published": true,
+    "legacyPath": "case_study_console.html",
+    "problem": "Customers need a clear path from their first sign-in to managing accounts, access, and billing.",
+    "solution": "Bring onboarding, identity, account management, and billing journeys together in the UpCloud Hub console.",
+    "contribution": "I lead product work across the customer console and prioritise improvements with design, engineering, and teams that work directly with customers.",
+    "impact": "The console gives customers a common place to manage key account and lifecycle tasks."
+  },
+  {
+    "slug": "upcloud-demo", "title": "UpCloud Demo", "summary": "A hands-on environment for exploring the cloud management console.",
+    "icon": "layers", "area": "signup-onboarding", "order": 20, "featured": true, "published": true,
+    "legacyPath": "case_study_demo.html",
+    "problem": "Prospective customers needed a way to see how the console worked before setting up an account.",
+    "solution": "Offer a public demo environment where visitors can explore the interface and common workflows.",
+    "contribution": "I initiated the demo and helped shape the experience with the teams responsible for building and using it.",
+    "impact": "Visitors can explore the product on their own, and sales teams have a public environment they can share.",
+    "liveUrl": "https://demo.upcloud.com/"
+  },
+  {
+    "slug": "pricing-calculator", "title": "Pricing Calculator", "summary": "A self-service tool for estimating cloud infrastructure costs.",
+    "icon": "calculator", "area": "billing-payments", "order": 30, "featured": true, "published": true,
+    "legacyPath": "case_study_calculator.html",
+    "problem": "Customers evaluating cloud infrastructure needed a straightforward way to estimate costs.",
+    "solution": "Make a public calculator available so customers can explore configurations and estimate costs while they evaluate options.",
+    "contribution": "I initiated the calculator and led the launch in collaboration with the teams that built and used it.",
+    "impact": "Customers and sales teams have a shared self-service tool for cost estimates.",
+    "liveUrl": "https://calc.upcloud.com/"
+  }
+]

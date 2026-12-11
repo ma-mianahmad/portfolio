@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { articleDate, publishedArticles, readableDate, readingTime } from '../content/portfolio';
+import { sitePath } from '../content/routes';
+
+const articles = await publishedArticles();
+const categories = [...new Set(articles.map(({ data }) => data.category))].sort();
+---
+
+<div data-article-explorer>
+  <h1>Articles</h1>
+  <div class="article-filters" data-filters hidden>
+    <label>Search articles <input type="search" data-search /></label>
+    <label>Category
+      <select data-category>
+        <option value="">All categories</option>
+        {categories.map((category) => <option>{category}</option>)}
+      </select>
+    </label>
+    <div class="article-view" role="group" aria-label="Article view">
+      <button type="button" class="bevel" data-view="list" aria-pressed="true">List</button>
+      <button type="button" class="bevel" data-view="icons" aria-pressed="false">Icons</button>
+    </div>
+  </div>
+  <ul class="article-results" data-results data-layout="list">
+    {articles.map((article) => {
+      const { id, data } = article;
+      const date = articleDate(article);
+      return (
+        <li data-article data-article-category={data.category} data-search-text={`${data.title} ${data.category} ${data.summary}`}>
+          <a href={sitePath(`articles/${id}/`)}>
+            <Icon name="document" size={37} />
+            <span>
+              <strong>{data.title}</strong>
+              <span class="article-meta">{data.category} · {readingTime(article)} min read
+                {date && <> · {data.publishDate ? '' : 'Updated '}<time datetime={date}>{readableDate(date)}</time></>}
+              </span>
+              <span>{data.summary}</span>
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <p data-empty role="status" hidden={articles.length > 0}>No articles match your search.</p>
+</div>

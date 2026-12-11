@@ -1,0 +1,17 @@
+{
+  "name": "Mian Ahmad",
+  "greeting": "Hi, I’m Mian.",
+  "headline": "Product Manager at UpCloud.",
+  "intro": "I work on digital products across customer onboarding, identity and access, billing, and lifecycle growth.",
+  "about": "I lead product areas for UpCloud’s customer management console. I work with engineering, design, marketing, and customer-facing teams to make complex experiences easier to use.",
+  "location": "Finland",
+  "focusAreas": [
+    { "title": "Customer Experience", "icon": "cloud" },
+    { "title": "Identity & Access", "icon": "shield" },
+    { "title": "Billing & Payments", "icon": "coins" },
+    { "title": "Growth & Engagement", "icon": "growth" }
+  ],
+  "interests": ["Technology", "Product strategy", "Entrepreneurship", "Fitness"],
+  "education": [],
+  "contacts": { "linkedin": "https://www.linkedin.com/in/mian-ahmad" }
+}

@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../content/portfolio';
+import { sitePath } from '../content/routes';
+
+interface Props {
+  items: Project[];
+  collection?: 'work' | 'personal-projects';
+}
+
+const { items, collection = 'work' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <ul class="work-list">
+    {items.map(({ slug, title, summary, icon, status }) => (
+      <li><a href={sitePath(`${collection}/${slug}/`)}>
+        <Icon name={icon} size={38} />
+        <span><strong>{title}</strong><span class="row-summary">{summary}</span>{status && <span class="project-status">{status}</span>}</span>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </a></li>
+    ))}
+  </ul>
+)}

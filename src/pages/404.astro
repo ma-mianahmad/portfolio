@@ -1,0 +1,12 @@
+---
+import Desktop from '../components/Desktop.astro';
+import RouteView from '../components/RouteView.astro';
+import type { Route } from '../content/routes';
+
+const route: Route = {
+  path: '404.html', kind: 'missing', title: 'Page not found', icon: 'document',
+  description: 'This MianOS page could not be found.',
+};
+---
+
+<Desktop {route}><RouteView {route} /></Desktop>

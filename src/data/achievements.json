@@ -1,0 +1,6 @@
+[
+  { "id": "discovery", "title": "Product discovery", "summary": "A hands-on demo of the cloud console before signup.", "icon": "growth", "order": 10, "published": true },
+  { "id": "pricing", "title": "Self-service pricing", "summary": "Cloud cost estimates with the public calculator.", "icon": "coins", "order": 20, "published": true },
+  { "id": "platform", "title": "Customer platform", "summary": "Product ownership from onboarding to account management.", "icon": "shield", "order": 30, "published": true },
+  { "id": "experience", "title": "Customer experience", "summary": "Simpler account and lifecycle journeys for customers.", "icon": "cloud", "order": 40, "published": true }
+]

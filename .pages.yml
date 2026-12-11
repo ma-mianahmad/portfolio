@@ -1,0 +1,402 @@
+media:
+  - name: images
+    label: Images
+    input: public/media
+    output: /media
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: documents
+    label: Documents
+    input: public/files
+    output: /files
+    categories: [document]
+    extensions: [pdf]
+    rename: safe
+    maxsize: 5MB
+
+components:
+  imageWithAlt:
+    type: object
+    fields:
+      - name: image
+        type: image
+        label: Image
+        required: true
+        options:
+          media: images
+      - name: alt
+        type: string
+        label: Alternative text
+        description: Provide concise alternative text for this image.
+        required: true
+      - name: caption
+        type: text
+        label: Caption
+
+content:
+  - name: profile
+    label: Profile
+    type: file
+    path: src/data/profile.json
+    operations: false
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: greeting
+        type: string
+        required: true
+      - name: headline
+        type: string
+        required: true
+      - name: intro
+        type: text
+        required: true
+      - name: about
+        type: text
+        required: true
+      - name: location
+        type: string
+      - name: experienceLabel
+        type: string
+        description: Optional owner-approved label; avoid a hardcoded experience counter.
+      - name: photo
+        component: imageWithAlt
+        label: Profile photo
+      - name: focusAreas
+        type: object
+        label: Focus areas
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: icon
+            type: string
+            required: true
+      - name: interests
+        type: string
+        list: true
+      - name: education
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: detail
+            type: string
+      - name: contacts
+        type: object
+        fields:
+          - name: email
+            type: string
+            description: Public email address only.
+          - name: linkedin
+            type: string
+            description: Public HTTPS profile URL.
+          - name: github
+            type: string
+            description: Public HTTPS profile URL.
+          - name: cv
+            type: file
+            label: Public CV (PDF)
+            options:
+              media: documents
+
+  - name: achievements
+    label: Achievements
+    type: file
+    path: src/data/achievements.json
+    list: true
+    operations: false
+    fields:
+      - name: id
+        type: string
+        required: true
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: title
+        type: string
+        required: true
+      - name: summary
+        type: text
+        required: true
+      - name: icon
+        type: string
+        required: true
+      - name: order
+        type: number
+        required: true
+      - name: published
+        type: boolean
+        default: false
+        description: Do not add quantitative results without explicit owner approval.
+
+  - name: areas
+    label: Product areas
+    type: file
+    path: src/data/areas.json
+    list: true
+    operations: false
+    fields:
+      - name: slug
+        type: string
+        required: true
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: title
+        type: string
+        required: true
+      - name: summary
+        type: text
+        required: true
+      - name: responsibilities
+        type: text
+        list: true
+      - name: relatedProjectSlugs
+        type: string
+        label: Related project slugs
+        description: Enter exact work-project slugs; the build checks that each one exists.
+        list: true
+      - name: icon
+        type: string
+        required: true
+      - name: order
+        type: number
+        required: true
+      - name: published
+        type: boolean
+        default: false
+
+  - name: career
+    label: Career
+    type: file
+    path: src/data/career.json
+    list: true
+    operations: false
+    fields:
+      - name: slug
+        type: string
+        required: true
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: employer
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: startYear
+        type: number
+        required: true
+      - name: endYear
+        type: number
+      - name: current
+        type: boolean
+        default: false
+      - name: shortSummary
+        type: string
+      - name: summary
+        type: text
+        required: true
+      - name: responsibilities
+        type: text
+        list: true
+      - name: relatedProjectSlugs
+        type: string
+        label: Related project slugs
+        description: Enter exact work-project slugs; the build checks that each one exists.
+        list: true
+      - name: order
+        type: number
+        required: true
+      - name: published
+        type: boolean
+        default: false
+
+  - name: projects
+    label: Work projects
+    type: file
+    path: src/data/projects.json
+    list: true
+    operations: false
+    fields:
+      - name: slug
+        type: string
+        required: true
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: title
+        type: string
+        required: true
+      - name: summary
+        type: text
+        required: true
+      - name: icon
+        type: string
+        required: true
+      - name: area
+        type: string
+        description: Optional product-area slug; the build checks that it exists.
+      - name: problem
+        type: text
+      - name: solution
+        type: text
+      - name: contribution
+        type: text
+      - name: impact
+        type: text
+      - name: cover
+        component: imageWithAlt
+        label: Cover image
+      - name: screenshots
+        component: imageWithAlt
+        label: Screenshots
+        list: true
+      - name: liveUrl
+        type: string
+        description: Optional public HTTP or HTTPS URL; invalid URLs fail the build.
+      - name: featured
+        type: boolean
+        default: false
+      - name: publishDate
+        type: date
+      - name: order
+        type: number
+        required: true
+      - name: published
+        type: boolean
+        default: false
+      - name: legacyPath
+        type: string
+        hidden: true
+
+  - name: personal_projects
+    label: Personal projects
+    type: file
+    path: src/data/personal-projects.json
+    list: true
+    operations: false
+    fields:
+      - name: slug
+        type: string
+        required: true
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: title
+        type: string
+        required: true
+      - name: summary
+        type: text
+        required: true
+      - name: icon
+        type: string
+        required: true
+      - name: status
+        type: string
+      - name: area
+        type: string
+        description: Optional product-area slug; the build checks that it exists.
+      - name: problem
+        type: text
+      - name: solution
+        type: text
+      - name: contribution
+        type: text
+      - name: impact
+        type: text
+      - name: cover
+        component: imageWithAlt
+        label: Cover image
+      - name: screenshots
+        component: imageWithAlt
+        label: Screenshots
+        list: true
+      - name: liveUrl
+        type: string
+        description: Optional public HTTP or HTTPS URL; invalid URLs fail the build.
+      - name: featured
+        type: boolean
+        default: false
+      - name: publishDate
+        type: date
+      - name: order
+        type: number
+        required: true
+      - name: published
+        type: boolean
+        default: false
+      - name: legacyPath
+        type: string
+        hidden: true
+
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: '{primary}.md'
+    subfolders: false
+    operations:
+      rename: false
+      delete: false
+    view:
+      fields: [title, category, publishDate, published]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: summary
+        type: text
+        required: true
+      - name: category
+        type: string
+        required: true
+      - name: publishDate
+        type: date
+      - name: updatedDate
+        type: date
+      - name: seoDescription
+        type: text
+      - name: cover
+        component: imageWithAlt
+        label: Cover image
+      - name: legacyPath
+        type: string
+        hidden: true
+      - name: published
+        type: boolean
+        default: false
+      - name: body
+        type: rich-text
+        label: Article
+        required: true
+
+  - name: whats_new
+    label: What’s New?
+    type: file
+    path: src/data/whats-new.json
+    operations: false
+    fields:
+      - name: pinnedArticleSlug
+        type: string
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+        description: Optional article slug. If missing or unpublished, the latest published article is used.
+      - name: pinnedProject
+        type: object
+        label: Pinned project
+        fields:
+          - name: kind
+            type: select
+            required: true
+            options:
+              values: [work, personal-projects]
+          - name: slug
+            type: string
+            required: true
+            pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+            description: Project slug. If missing or unpublished, the latest eligible project is used.
+
+settings:
+  content:
+    merge: true

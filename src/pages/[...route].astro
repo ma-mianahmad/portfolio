@@ -1,0 +1,17 @@
+---
+import Desktop from '../components/Desktop.astro';
+import RouteView from '../components/RouteView.astro';
+import { contentRoutes, type Route } from '../content/routes';
+
+export async function getStaticPaths() {
+  return (await contentRoutes()).map((route) => ({
+    params: { route: route.path.replace(/\/$/, '') },
+    props: { route },
+  }));
+}
+
+interface Props { route: Route }
+const { route } = Astro.props;
+---
+
+<Desktop {route}><RouteView {route} /></Desktop>

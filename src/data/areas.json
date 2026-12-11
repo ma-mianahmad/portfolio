@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "signup-onboarding", "title": "Signup & Onboarding", "summary": "Make it easier for new customers to get started and find their way through the console.",
+    "responsibilities": ["Signup and first-use experience", "Customer journey mapping and onboarding improvements", "Collaboration with growth and marketing teams"],
+    "relatedProjectSlugs": ["customer-platform", "upcloud-demo"], "icon": "cloud", "order": 10, "published": true
+  },
+  {
+    "slug": "identity-access", "title": "Identity & Access", "summary": "Help customers manage who can access their accounts and workspaces.",
+    "responsibilities": ["Identity and access management", "Single sign-on, multi-factor authentication, and account recovery", "Workspace access and audit log experiences"],
+    "relatedProjectSlugs": ["customer-platform"], "icon": "shield", "order": 20, "published": true
+  },
+  {
+    "slug": "trials-conversion", "title": "Trials & Conversion", "summary": "Help prospective customers explore the product and move from evaluation to paid use.",
+    "responsibilities": ["Trial dashboard and first-use journeys", "Trial access and activation", "First payment experience"],
+    "relatedProjectSlugs": ["customer-platform", "upcloud-demo"], "icon": "growth", "order": 30, "published": true
+  },
+  {
+    "slug": "billing-payments", "title": "Billing & Payments", "summary": "Make cloud pricing, billing, and payments easier to understand and use.",
+    "responsibilities": ["Billing and pricing experiences", "Payment methods and provider collaboration", "Self-service cost estimates"],
+    "relatedProjectSlugs": ["customer-platform", "pricing-calculator"], "icon": "coins", "order": 40, "published": true
+  },
+  {
+    "slug": "trust-safety", "title": "Trust & Safety", "summary": "Support a trustworthy customer experience alongside specialist teams.",
+    "responsibilities": ["Customer verification experience", "Cross-functional collaboration on customer safety"],
+    "relatedProjectSlugs": ["customer-platform"], "icon": "shield", "order": 50, "published": true
+  },
+  {
+    "slug": "growth-engagement", "title": "Growth & Engagement", "summary": "Use customer feedback to improve product discovery, adoption, and engagement.",
+    "responsibilities": ["Customer feedback and behaviour analysis", "Lifecycle experience and product-led growth", "Shared work on discovery and referral journeys"],
+    "relatedProjectSlugs": ["upcloud-demo", "pricing-calculator"], "icon": "growth", "order": 60, "published": true
+  },
+  {
+    "slug": "platform-ux", "title": "Platform & UX", "summary": "Improve how the console feels and works across products and accounts.",
+    "responsibilities": ["Customer console user experience", "Design system collaboration", "Account and cross-product journeys"],
+    "relatedProjectSlugs": ["customer-platform"], "icon": "layers", "order": 70, "published": true
+  },
+  {
+    "slug": "internal-products", "title": "Internal Products", "summary": "Earlier product ownership supporting customer-facing teams and their workflows.",
+    "responsibilities": ["Worked with teams to understand operational needs", "Helped define workflows for supporting customers"],
+    "relatedProjectSlugs": [], "icon": "briefcase", "order": 80, "published": true
+  }
+]

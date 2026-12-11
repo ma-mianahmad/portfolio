@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { areas, type Project } from '../content/portfolio';
+import { areaPath, sitePath } from '../content/routes';
+
+interface Props { project: Project }
+
+const { project } = Astro.props;
+const area = areas.find(({ slug }) => slug === project.area);
+const panels = [
+  { id: 'overview', label: 'Overview', available: true },
+  { id: 'contribution', label: 'My contribution', available: Boolean(project.contribution) },
+  { id: 'impact', label: 'Impact', available: Boolean(project.impact) },
+].filter(({ available }) => available);
+---
+
+<article class="project-study content-document">
+  <header class="study-heading">
+    <Icon name={project.icon} size={46} />
+    <div><h1>{project.title}</h1><p>{project.summary}</p></div>
+  </header>
+  {area && <p class="article-meta">Product area · <a href={sitePath(areaPath(area.slug))}>{area.title}</a></p>}
+  {project.status && <p class="project-status">{project.status}</p>}
+  <div data-project-tabs>
+    {panels.length > 1 && <div class="document-tabs" data-tablist aria-label="Case study sections" hidden>
+      {panels.map(({ id, label }) => <button type="button" class="bevel" id={`tab-${id}`} aria-controls={`panel-${id}`}>{label}</button>)}
+    </div>}
+    <section id="panel-overview" class="study-panel" data-panel>
+      {project.cover && <figure><img src={sitePath(project.cover.image.slice(1))} alt={project.cover.alt} /></figure>}
+      {project.problem && <><h2>Problem</h2><p>{project.problem}</p></>}
+      {project.solution && <><h2>Solution</h2><p>{project.solution}</p></>}
+      {project.liveUrl && <p><a href={project.liveUrl}>Visit {project.title} ↗</a></p>}
+      {project.screenshots.map(({ image, alt, caption }) => (
+        <figure><img src={sitePath(image.slice(1))} alt={alt} loading="lazy" />{caption && <figcaption>{caption}</figcaption>}</figure>
+      ))}
+    </section>
+    {project.contribution && <section id="panel-contribution" class="study-panel" data-panel><h2>My contribution</h2><p>{project.contribution}</p></section>}
+    {project.impact && <section id="panel-impact" class="study-panel" data-panel><h2>Impact</h2><p>{project.impact}</p></section>}
+  </div>
+</article>
